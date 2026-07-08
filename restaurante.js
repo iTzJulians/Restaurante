@@ -3,10 +3,10 @@ let prompt = require(`prompt-sync`)();
 
 let menu = [
     plato1 = { nombre: "hamburguesa", precio: 13000, categoria: "fuerte", disponible: true },
-    plato2 = { nombre: "limonada", precio: 6000, categoria: "bebida", disponible: true },
-    plato3 = { nombre: "ensalada", precio: 4000, categoria: "entrada", disponible: false },
-    plato4 = { nombre: "helado", precio: 8500, categoria: "postre", disponible: true },
-    plato5 = { nombre: "gaseosa", precio: 8500, categoria: "bebida", disponible: true }
+    plato3 = { nombre: "limonada", precio: 6000, categoria: "bebida", disponible: true },
+    plato4 = { nombre: "ensalada", precio: 4000, categoria: "entrada", disponible: false },
+    plato5 = { nombre: "helado", precio: 8500, categoria: "postre", disponible: true },
+    plato2 = { nombre: "gaseosa", precio: 8500, categoria: "bebida", disponible: true },
 ];
 
 function MostrarMenu(menuNuevo) {
@@ -81,7 +81,7 @@ CalcularCuenta(pedido);
 let pedidoRealizado = false;
 while (!pedidoRealizado) {
     console.log("----------RETO 5-----------");
-
+    
     MostrarMenu(platosDisponibles);
     let opcionPedido = prompt("ELige una opcion del menu ");
     opcionPedido = Number(opcionPedido);
@@ -89,7 +89,7 @@ while (!pedidoRealizado) {
         console.log("Opcion invalida");
         continue;
     }
-    if (opcionPedido < 1 || opcionPedido >= platosDisponibles.length) {
+    if (opcionPedido < 1 || opcionPedido > platosDisponibles.length) {
         console.log("Opcion invalida");
     }
     else {
@@ -99,8 +99,9 @@ while (!pedidoRealizado) {
     }
 }
 //BONUS
+console.log("----------BONUS-----------");
 let platosCategoria = PlatosPorCatergoria(menu, "bebida");
-for(let i = 0; i<platosCategoria; i++){
-    console.log(`Platos de la misma categoria: ${platosCategoria[i]}`);
-
+for (let i = 0; i < platosCategoria.length; i++) {
+    
+    console.log(`Platos de la misma categoria: ${platosCategoria[i].nombre}`);
 }
